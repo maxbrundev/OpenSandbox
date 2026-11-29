@@ -2,8 +2,9 @@
 .vscode/
 Bin/
 Bin-Int/
-Build/
+build/
 imgui.ini
 *.aps
 *.vcxproj*
 *.sln
+out/

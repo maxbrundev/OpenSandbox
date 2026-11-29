@@ -109,9 +109,9 @@ The application, with one class per experiment.
 | Library | Use |
 |---|---|
 | [glad](https://github.com/Dav1dde/glad) | OpenGL functions loader |
-| [GLFW](https://github.com/glfw/glfw) | Windowing and inputs |
-| [GLM](https://github.com/g-truc/glm) | Mathematics |
-| [ImGui](https://github.com/ocornut/imgui) | GUI |
+| [GLFW](https://github.com/glfw/glfw) 3.4 | Windowing and inputs |
+| [GLM](https://github.com/g-truc/glm) 1.0.1 | Mathematics |
+| [ImGui](https://github.com/ocornut/imgui) 1.91.9 | GUI |
 | [CMake](https://cmake.org/) | Project generation |
 
 ## Requirements
@@ -128,7 +128,7 @@ cd OpenSandbox
 .\build\OpenSandbox.slnx # Open the solution in Visual Studio
 ```
 
-OpenSandbox uses CMake to generate project files. To generate them, execute `GenerateVisualStudioProject.bat` located in the `Scripts` folder. By default, `GenerateVisualStudioProject.bat` generates project files for Visual Studio 2026 in the `build` folder. If you want to use Visual Studio 2022, you can execute it from the command line with an argument (e.g. `.\Scripts\GenerateVisualStudioProject.bat 2022`). GLFW, GLM and ImGui are downloaded by CMake during the first generation.
+OpenSandbox uses CMake to generate project files. To generate them, execute `GenerateVisualStudioProject.bat` located in the `Scripts` folder. By default, `GenerateVisualStudioProject.bat` generates project files for Visual Studio 2026 in the `build` folder. If you want to use Visual Studio 2022, you can execute it from the command line with an argument (e.g. `.\Scripts\GenerateVisualStudioProject.bat 2022`).
 
 To build the OpenGL wrapper only, without the framework and its dependencies, generate with `-DOPENSANDBOX_BUILD_FRAMEWORK=OFF`.
 

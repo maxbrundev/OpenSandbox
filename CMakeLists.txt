@@ -20,15 +20,13 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     endforeach()
 endif()
 
-include(FetchContent)
-
 if(NOT TARGET glm::glm)
-    if(TARGET glm)
-        add_library(glm::glm ALIAS glm)
-    else()
-        FetchContent_Declare(glm GIT_REPOSITORY https://github.com/g-truc/glm.git GIT_TAG 1.0.1 GIT_SHALLOW ON)
-        FetchContent_MakeAvailable(glm)
+    if(NOT TARGET glm)
+        add_library(glm INTERFACE)
+        target_include_directories(glm INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/Dependencies/glm)
     endif()
+
+    add_library(glm::glm ALIAS glm)
 endif()
 
 if(NOT TARGET glad)
@@ -45,12 +43,11 @@ if(OPENSANDBOX_BUILD_FRAMEWORK)
     set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
     set(GLFW_INSTALL        OFF CACHE BOOL "" FORCE)
 
-    FetchContent_Declare(glfw  GIT_REPOSITORY https://github.com/glfw/glfw.git     GIT_TAG 3.4     GIT_SHALLOW ON)
-    FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG v1.91.9 GIT_SHALLOW ON)
-
-    FetchContent_MakeAvailable(glfw imgui)
+    add_subdirectory(Dependencies/glfw)
 
     set_target_properties(glfw PROPERTIES FOLDER "Dependencies")
+
+    set(imgui_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/Dependencies/imgui)
 
     add_library(imgui STATIC
         ${imgui_SOURCE_DIR}/imgui.cpp

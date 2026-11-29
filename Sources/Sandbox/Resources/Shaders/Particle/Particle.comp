@@ -50,16 +50,19 @@ void main()
 
 	if(abs(b_Particles[index].Position.x) > u_Walls.x && b_Particles[index].Position.x * b_Particles[index].Velocity.x > 0.0)
 	{
+		b_Particles[index].Position.x = sign(b_Particles[index].Position.x) * u_Walls.x;
 		b_Particles[index].Velocity.x = -b_Particles[index].Velocity.x * u_Restitution;
 	}
 
 	if(abs(b_Particles[index].Position.y) > u_Walls.y  && b_Particles[index].Position.y * b_Particles[index].Velocity.y > 0.0)
 	{
+		b_Particles[index].Position.y = sign(b_Particles[index].Position.y) * u_Walls.y;
 		b_Particles[index].Velocity.y = -b_Particles[index].Velocity.y * u_Restitution;
 	}
 
 	if(abs(b_Particles[index].Position.z) > u_Walls.z  && b_Particles[index].Position.z * b_Particles[index].Velocity.z > 0.0)
 	{
+		b_Particles[index].Position.z = sign(b_Particles[index].Position.z) * u_Walls.z;
 		b_Particles[index].Velocity.z = -b_Particles[index].Velocity.z * u_Restitution;
 	}
 }

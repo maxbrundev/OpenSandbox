@@ -13,6 +13,7 @@ add_executable(Sandbox main.cpp ${SANDBOX_SRC} ${SANDBOX_INC} ${SANDBOX_SHADERS}
 
 set_target_properties(Sandbox PROPERTIES
     FOLDER "Applications"
+    VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 target_link_libraries(Sandbox
@@ -25,4 +26,8 @@ target_include_directories(Sandbox
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_compile_definitions(Sandbox PRIVATE SANDBOX_SHADERS_PATH="${CMAKE_CURRENT_SOURCE_DIR}/Resources/Shaders/")
+target_compile_definitions(Sandbox PRIVATE SANDBOX_SHADERS_PATH="Resources/Shaders/")
+
+add_custom_command(TARGET Sandbox POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/Resources $<TARGET_FILE_DIR:Sandbox>/Resources
+)

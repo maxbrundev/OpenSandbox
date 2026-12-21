@@ -14,6 +14,7 @@
   <a href="#experiments">Experiments</a> |
   <a href="#architecture">Architecture</a> |
   <a href="#dependencies">Dependencies</a> |
+  <a href="#download">Download</a> |
   <a href="#building-from-sources">Building From Sources</a>
 </p>
 
@@ -113,6 +114,9 @@ The application, with one class per experiment.
 | [GLM](https://github.com/g-truc/glm) 1.0.1 | Mathematics |
 | [ImGui](https://github.com/ocornut/imgui) 1.91.9 | GUI |
 | [CMake](https://cmake.org/) | Project generation |
+
+## Download
+The OpenGL wrapper is available prebuilt in the [releases](https://github.com/maxbrundev/OpenSandbox/releases), with its headers and its static libraries in Debug and Release.
 
 ## Requirements
 - Windows 10 or newer

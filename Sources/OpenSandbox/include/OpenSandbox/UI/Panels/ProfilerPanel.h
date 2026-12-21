@@ -25,6 +25,7 @@ namespace OpenSandbox::UI::Panels
 		static constexpr float PANEL_HEIGHT = 580.0f;
 		static constexpr float PANEL_MARGIN = 20.0f;
 		static constexpr float GRAPH_HEIGHT = 60.0f;
+		static constexpr float GRAPH_MIN_SCALE = 16.67f;
 		static constexpr float DEPTH_INDENT = 14.0f;
 		static constexpr float CPU_REPORT_PERIOD = 0.5f;
 		static constexpr uint32_t GPU_FRAME_HISTORY_SIZE = 120;

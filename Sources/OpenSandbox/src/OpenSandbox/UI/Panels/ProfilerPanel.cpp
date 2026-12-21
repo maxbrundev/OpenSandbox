@@ -63,7 +63,7 @@ void OpenSandbox::UI::Panels::ProfilerPanel::DrawGPU(Profiling::GPUProfiler& p_g
 
 	const float historyMax = *std::max_element(m_gpuFrameHistory.begin(), m_gpuFrameHistory.end());
 
-	ImGui::PlotLines("##FrameHistory", m_gpuFrameHistory.data(), static_cast<int>(m_gpuFrameHistory.size()), static_cast<int>(m_gpuFrameHistoryOffset), "GPU frame (ms)", 0.0f, historyMax * 1.25f, ImVec2(-1.0f, GRAPH_HEIGHT));
+	ImGui::PlotLines("##FrameHistory", m_gpuFrameHistory.data(), static_cast<int>(m_gpuFrameHistory.size()), static_cast<int>(m_gpuFrameHistoryOffset), "GPU frame (ms)", 0.0f, std::max(historyMax * 1.25f, GRAPH_MIN_SCALE), ImVec2(-1.0f, GRAPH_HEIGHT));
 
 	if (ImGui::BeginTable("Scopes", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchProp))
 	{

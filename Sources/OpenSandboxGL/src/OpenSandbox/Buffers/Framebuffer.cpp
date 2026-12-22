@@ -180,6 +180,33 @@ void OpenSandbox::Buffers::Framebuffer::BlitToBackBuffer(uint32_t p_backBufferWi
 	);
 }
 
+void OpenSandbox::Buffers::Framebuffer::BlitFromBackBuffer(uint32_t p_backBufferWidth, uint32_t p_backBufferHeight, bool p_colorBuffer, bool p_depthBuffer) const
+{
+	OPENSANDBOX_ASSERT(IsValid(), "Cannot blit to a framebuffer that has not been validated");
+
+	const std::pair<uint32_t, uint32_t> size = GetSize(p_colorBuffer ? OpenSandbox::Settings::EFramebufferAttachment::COLOR : OpenSandbox::Settings::EFramebufferAttachment::DEPTH);
+
+	GLbitfield mask = 0;
+
+	if (p_colorBuffer)
+	{
+		mask |= GL_COLOR_BUFFER_BIT;
+	}
+
+	if (p_depthBuffer)
+	{
+		mask |= GL_DEPTH_BUFFER_BIT;
+	}
+
+	// Depth can only be blitted with GL_NEAREST.
+	glBlitNamedFramebuffer(
+		0, m_id,
+		0, 0, static_cast<GLint>(p_backBufferWidth), static_cast<GLint>(p_backBufferHeight),
+		0, 0, static_cast<GLint>(size.first), static_cast<GLint>(size.second),
+		mask, p_depthBuffer ? GL_NEAREST : GL_LINEAR
+	);
+}
+
 void OpenSandbox::Buffers::Framebuffer::BlitTo(const Framebuffer& p_destination, bool p_colorBuffer, bool p_depthBuffer) const
 {
 	OPENSANDBOX_ASSERT(IsValid(), "Cannot blit a framebuffer that has not been validated");

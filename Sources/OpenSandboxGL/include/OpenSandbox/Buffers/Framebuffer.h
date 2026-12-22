@@ -45,6 +45,7 @@ namespace OpenSandbox::Buffers
 		void DisableReadBuffer();
 
 		void BlitToBackBuffer(uint32_t p_backBufferWidth, uint32_t p_backBufferHeight, bool p_colorBuffer = true, bool p_depthBuffer = false) const;
+		void BlitFromBackBuffer(uint32_t p_backBufferWidth, uint32_t p_backBufferHeight, bool p_colorBuffer = true, bool p_depthBuffer = false) const;
 		void BlitTo(const Framebuffer& p_destination, bool p_colorBuffer = true, bool p_depthBuffer = false) const;
 
 		uint32_t GetID() const;

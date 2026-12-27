@@ -55,7 +55,6 @@ namespace OpenSandbox::Profiling
 			std::vector<ScopeTimestampTicket> TimestampTickets;
 			uint32_t UsedTimestampTicketsCount = 0;
 			uint32_t IdleFrames = 0;
-			bool IsPending = false;
 			bool IsMeasured = false;
 		};
 
@@ -76,6 +75,7 @@ namespace OpenSandbox::Profiling
 
 		bool m_isEnabled = true;
 		bool m_isFrameActive = false;
+		bool m_isFramePending = false;
 		bool m_isClearRequested = false;
 	};
 }

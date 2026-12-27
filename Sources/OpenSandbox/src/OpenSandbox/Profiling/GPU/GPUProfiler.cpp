@@ -16,11 +16,11 @@ void OpenSandbox::Profiling::GPUProfiler::BeginFrame()
 	{
 		for (ScopeData& scopeData : m_scopesData)
 		{
-			scopeData.IsPending = false;
 			scopeData.IsMeasured = false;
 			scopeData.UsedTimestampTicketsCount = 0;
 		}
 
+		m_isFramePending = false;
 		m_isClearRequested = false;
 	}
 
@@ -48,15 +48,8 @@ void OpenSandbox::Profiling::GPUProfiler::EndFrame()
 
 	OPENSANDBOX_ASSERT(m_activeScopeIndices.empty(), "Every GPU profiler scope must be ended before the end of the frame");
 
-	for (ScopeData& scopeData : m_scopesData)
-	{
-		if (scopeData.UsedTimestampTicketsCount > 0)
-		{
-			scopeData.IsPending = true;
-		}
-	}
-
 	m_isFrameActive = false;
+	m_isFramePending = true;
 }
 
 void OpenSandbox::Profiling::GPUProfiler::BeginScope(std::string_view p_name)
@@ -74,7 +67,7 @@ void OpenSandbox::Profiling::GPUProfiler::BeginScope(std::string_view p_name)
 
 	ScopeData& scopeData = m_scopesData[scopeIndex];
 
-	if (!scopeData.IsPending)
+	if (!m_isFramePending)
 	{
 		if (scopeData.UsedTimestampTicketsCount == scopeData.TimestampTickets.size())
 		{
@@ -100,7 +93,7 @@ void OpenSandbox::Profiling::GPUProfiler::EndScope()
 
 	ScopeData& scopeData = m_scopesData[m_activeScopeIndices.back()];
 
-	if (!scopeData.IsPending)
+	if (!m_isFramePending)
 	{
 		scopeData.TimestampTickets[scopeData.UsedTimestampTicketsCount].End->Record();
 		++scopeData.UsedTimestampTicketsCount;
@@ -176,12 +169,25 @@ uint32_t OpenSandbox::Profiling::GPUProfiler::FindOrCreateScopeData(std::string_
 
 void OpenSandbox::Profiling::GPUProfiler::ProcessPendingScopes()
 {
+	if (!m_isFramePending)
+	{
+		return;
+	}
+
+	const ScopeData& frameScopeData = m_scopesData[0];
+
+	// The GPU answers a query later. Reading it before it is available would block the CPU.
+	// The frame ends last, so every scope is available with it.
+	if (!frameScopeData.TimestampTickets[frameScopeData.UsedTimestampTicketsCount - 1].End->IsResultAvailable())
+	{
+		return;
+	}
+
 	for (ScopeData& scopeData : m_scopesData)
 	{
 		++scopeData.IdleFrames;
 
-		// The GPU answers a query later. Reading it before it is available would block the CPU.
-		if (scopeData.IsPending && scopeData.TimestampTickets[scopeData.UsedTimestampTicketsCount - 1].End->IsResultAvailable())
+		if (scopeData.UsedTimestampTicketsCount > 0)
 		{
 			uint64_t totalNanoseconds = 0;
 
@@ -207,16 +213,17 @@ void OpenSandbox::Profiling::GPUProfiler::ProcessPendingScopes()
 			}
 
 			scopeData.IdleFrames = 0;
-			scopeData.IsPending = false;
 			scopeData.IsMeasured = true;
 			scopeData.UsedTimestampTicketsCount = 0;
 		}
-		else if (!scopeData.IsPending && scopeData.IsMeasured)
+		else if (scopeData.IsMeasured)
 		{
 			scopeData.AverageMilliseconds += (0.0f - scopeData.AverageMilliseconds) * AVERAGE_SMOOTHING;
 			scopeData.AverageCalls += (0.0f - scopeData.AverageCalls) * AVERAGE_SMOOTHING;
 		}
 	}
+
+	m_isFramePending = false;
 }
 
 void OpenSandbox::Profiling::GPUProfiler::GenerateSamples()

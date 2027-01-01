@@ -21,7 +21,7 @@
 OpenSandbox is a personal OpenGL wrapper and framework, built to learn and experiment with modern OpenGL.
 
 <p align="center">
-  <img src=".github/screenshots/deferred.png" alt="OpenSandbox running the Deferred experiment: coloured point lights over a field of cubes, with the sandbox and profiler panels">
+  <img src=".github/screenshots/deferred.png" alt="OpenSandbox running the Deferred experiment: colored point lights over a field of cubes, with the sandbox and profiler panels">
 </p>
 
 ## Features
